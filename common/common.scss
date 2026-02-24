@@ -1,0 +1,360 @@
+
+@import 'sard-uniapp/index.scss';
+
+.safe-bottom {
+	padding-bottom: 60rpx;
+}
+
+.u-page {
+	@extend .safe-bottom;
+	padding-top: 30rpx;
+	padding-left: 30rpx;
+	padding-right: 30rpx;
+	position: relative;
+}
+
+.u-bg-white{
+	background: #FFFFFF;
+}
+.my-10{
+	margin-top: 10rpx;
+	margin-bottom: 10rpx;
+}
+
+.my-20{
+	margin-top: 20rpx;
+	margin-bottom: 20rpx;
+}
+
+.my-30{
+	margin-top: 30rpx;
+	margin-bottom: 30rpx;
+}
+
+.my-50{
+	margin-top: 50rpx;
+	margin-bottom: 50rpx;
+}
+
+.mx-10{
+	margin-left: 10rpx;
+	margin-right: 10rpx;
+}
+
+.mx-20{
+	margin-left: 20rpx;
+	margin-right: 20rpx;
+}
+
+.mx-30{
+	margin-left: 30rpx;
+	margin-right: 30rpx;
+}
+
+.mt-10{
+	margin-top: 10rpx;
+}
+
+.mt-20{
+	margin-top: 20rpx;
+}
+
+.mt-30{
+	margin-top: 30rpx;
+}
+
+.mb-10{
+	margin-bottom: 10rpx;
+}
+
+.mb-20{
+	margin-bottom: 20rpx;
+}
+
+.mb-30{
+	margin-bottom: 30rpx;
+}
+
+.ml-10{
+	margin-left: 10rpx;
+}
+
+.ml-20{
+	margin-left: 20rpx;
+}
+
+.ml-30{
+	margin-left: 30rpx;
+}
+
+.mr-10{
+	margin-right: 10rpx;
+}
+
+.mr-20{
+	margin-right: 20rpx;
+}
+
+.mr-30{
+	margin-right: 30rpx;
+}
+
+.text-sm{
+	font-size: 28rpx;
+	line-height: 40rpx ;
+}
+	
+.py-10{
+	padding-top: 10rpx;
+	padding-bottom: 10rpx;
+}
+
+.py-20{
+	padding-top: 20rpx;
+	padding-bottom: 20rpx;
+}
+
+.py-30{
+	padding-top: 30rpx;
+	padding-bottom: 30rpx;
+}
+
+.px-10{
+	padding-left: 10rpx;
+	padding-right: 10rpx;
+}
+
+.px-20{
+	padding-left: 20rpx;
+	padding-right: 20rpx;
+}
+
+.px-30{
+	padding-left: 30rpx;
+	padding-right: 30rpx;
+}
+
+.pt-10{
+	padding-top: 10rpx;
+}
+
+.pt-20{
+	padding-top: 20rpx;
+}
+
+.pt-30{
+	padding-top: 30rpx;
+}
+
+.pb-10{
+	padding-bottom: 10rpx;
+}
+
+.pb-20{
+	padding-bottom: 20rpx;
+}
+
+.pb-30{
+	padding-bottom: 30rpx;
+}
+
+.pl-10{
+	padding-left: 10rpx;
+}
+
+.pl-20{
+	padding-left: 20rpx;
+}
+
+.pl-30{
+	padding-left: 30rpx;
+}
+
+.pr-10{
+	padding-right: 10rpx;
+}
+
+.pr-20{
+	padding-right: 20rpx;
+}
+
+.pr-30{
+	padding-right: 30rpx;
+}
+
+.text-sm{
+	font-size: 28rpx;
+	line-height: 40rpx ;
+}
+
+.text-sd{
+	font-size: 30rpx;
+	line-height: 40rpx ;
+}
+
+.text-md{
+	font-size: 32rpx;
+	line-height: 40rpx ;
+}
+
+.text-lg{
+	font-size: 42rpx;
+	line-height: 40rpx ;
+}
+
+.text-center{
+	text-align: center;
+}
+.text-left{
+	text-align: left;
+}
+.text-right{
+	text-align: right;
+}
+.text-font-500{
+	font-weight: 500;
+}
+
+.text-font-800{
+	font-weight: 800;
+}
+
+.text-font-1000{
+	font-weight: bolder;
+}
+.color-white{
+	color:#FFFFFF;
+}
+.color-main{
+	color:#17233d;
+}
+.color-info{
+	color: #515a6e;
+}
+.color-primary{
+	color: #2979ff;
+}
+.color-error{
+	color: #fa3534;
+}
+.color-success{
+	color: #19be6b;
+}
+.color-warning{
+	color:#ff9900;
+}
+.color-333{
+	color: #333333;
+}
+.color-666{
+	color: #666666;
+}
+.color-999{
+	color: #999999;
+}
+.color-border{
+	color: #e8eaec;
+}
+.color-1cbbb4{
+	color: #1cbbb4;
+}
+
+.border-bottom{
+	border-bottom: 1px solid #e8eaec;
+}
+
+.bg-color-primary{
+	background: #1cbbb4;
+}
+
+.fixed-t{
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+}
+
+.fixed-b{
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+}
+
+.z-9999{
+	z-index: 9999;
+}
+
+.flex{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.flex-start{
+	justify-content: flex-start;
+}
+
+.flex-end{
+	justify-content: flex-end;
+}
+
+.flex-center{
+	justify-content: center;
+}
+
+.flex-between{
+	justify-content: space-between;
+}
+
+.flex-around{
+	justify-content: space-around;
+}
+
+.gap-0{
+	gap: 8rpx;
+}
+
+.gap-1{
+	gap: 16rpx;
+}
+
+.gap-2{
+	gap: 32rpx;
+}
+
+.white-space{
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.text-indent{
+	text-indent: 56rpx;
+}
+
+.view-cell{
+	width: 100%;
+	height: auto;
+	display: flex;
+	&-left{
+		width: 20%;
+		height: 36rpx;
+		font-size: 28rpx;
+		line-height: 36rpx;
+		color: #515a6e;
+		flex-shrink: 0;
+		box-sizing: border-box;
+	}
+	&-right{
+		width: 80%;
+		height: auto;
+		font-size: 28rpx;
+		color: #17233d;
+		line-height: 36rpx;
+		flex-shrink: 0;
+		white-space: pre-wrap;
+		box-sizing: border-box;
+	}
+}
+

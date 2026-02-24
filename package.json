@@ -1,0 +1,22 @@
+{
+	"name": "template",
+	"version": "1.0.0",
+	"description": "",
+	"keywords": [
+		"tabbar",
+		"custom"
+	],
+	"devDependencies": {
+		"autoprefixer": "^10.4.22",
+		"sass": "^1.94.2",
+		"unplugin-auto-import": "^21.0.0"
+	},
+	"dependencies": {
+		"mitt": "^3.0.1",
+		"pinia": "^2.3.1",
+		"pinia-plugin-persist": "^1.0.0",
+		"pinia-plugin-persistedstate": "2.3.0",
+		"sard-uniapp": "^1.25.4"
+	},
+	"scripts": {}
+}

@@ -1,0 +1,183 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "社区",
+				"enablePullDownRefresh": false,
+				"onReachBottomDistance": 80
+			}
+		},	
+		{
+			"path": "pages/publish/index",
+			"style": {
+				"navigationBarTitleText": "发布",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 80
+			}
+		},	
+		{
+			"path": "pages/mine/index",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"enablePullDownRefresh":false
+			}
+		},
+		{
+			"path": "pages/network",
+			"style": {
+				"navigationBarTitleText": "网络错误",
+				"enablePullDownRefresh":false
+			}
+		}
+	],
+	//预加载
+	"preloadRule": {
+		"pages/index/index": {
+			"network": "all",
+			"packages": []
+		},
+		"pages/mine/index": {
+			"network": "all",
+			"packages": ["sub-pages/mine","sub-pages/system"]
+		},
+		"pages/publish/index": {
+			"network": "all",
+			"packages": ["sub-pages/publish"]
+		}
+	},
+	//分包
+	"subPackages": [
+		{
+			"root": "sub-pages/mine",
+			"pages": [
+				{
+					"path": "set",
+					"style": {
+						"navigationBarTitleText": "个人设置"
+					}
+				},
+				{
+					"path": "city",
+					"style": {
+						"navigationBarTitleText": "城市选择"
+					}
+				},
+				{
+					"path": "about",
+					"style": {
+						"navigationBarTitleText": "关于"
+					}
+				}
+			]
+		},
+		{
+			"root": "sub-pages/pay",
+			"pages": [
+				{
+					"path": "pay",
+					"style": {
+						"navigationBarTitleText": "支付"
+					}
+				},
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "我的账单",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance": 80
+					}
+				},
+				{
+					"path": "success",
+					"style": {
+						"navigationBarTitleText": "支付成功"
+					}
+				}
+			]
+		},
+		{
+			"root": "sub-pages/publish",
+			"pages": [
+				{
+					"path": "form",
+					"style": {
+						"navigationBarTitleText": "发布"
+					}
+				},
+				{
+					"path": "edit",
+					"style": {
+						"navigationBarTitleText": "详情",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "detail",
+					"style": {
+						"navigationBarTitleText": "详情"
+					}
+				}
+			]
+		},
+		{
+			"root": "sub-pages/mall",
+			"pages": [
+				{
+					"path": "point",
+					"style": {
+						"navigationBarTitleText": "积分管理"
+					}
+				},
+				{
+					"path": "lottery",
+					"style": {
+						"navigationBarTitleText": "积分商城"
+					}
+				}
+			]
+		},
+		{
+			"root": "sub-pages/system",
+			"pages": [
+				{
+					"path": "about",
+					"style": {
+						"navigationBarTitleText": "关于"
+					}
+				}
+			]
+		}
+	],
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#3cc51f",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"custom":true,
+		"list": [{
+			"pagePath": "pages/index/index"
+		}, {
+			"pagePath": "pages/publish/index"
+		},{
+			"pagePath": "pages/mine/index"
+		}]
+	},
+	"globalStyle": {
+		"navigationBarBackgroundColor":"#FFFFFF",
+	    "navigationBarTextStyle":"black",
+		"backgroundColor":"#e8eaec"
+	},
+	"uniIdRouter": {},
+	"easycom": {
+		"custom": {
+			"^sar-(.*)": "sard-uniapp/components/$1/$1.vue"
+		}
+	}
+}
