@@ -16,10 +16,11 @@ export const userStores = defineStore('user',
 		};
 		
 		const token = ref(null);
+		const addressType = ref(0);
 		const userInfo = reactive<IUser>({
 			userid:null,
 			openid: null,
-			avatar: null,
+			avatar: 'https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/no-login.png',
 			nickname: null,
 			free:0,
 			all_point:0,
@@ -58,7 +59,7 @@ export const userStores = defineStore('user',
 			token.value = null;
 			userInfo.userid = null;
 			userInfo.openid = null;
-			userInfo.avatar = null;
+			userInfo.avatar = 'https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/no-login.png';
 			userInfo.nickname = null;
 			userInfo.free = 0;
 			userInfo.all_point = 0;	
@@ -70,14 +71,19 @@ export const userStores = defineStore('user',
 			await userApi.logout();
 			userInit();
 		}
-
+		
+		//设置发布类型
+		const setAddresstype = (type:number)=> addressType.value = type;
+		
 		return {
 			token,
+			addressType,
 			userInfo,
 			getUserInfo,
 			setUserInfo,
 			updateUserInfo,
-			clearUserInfo
+			clearUserInfo,
+			setAddresstype
 		};
 	},
 	{

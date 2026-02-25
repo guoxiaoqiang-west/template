@@ -25,7 +25,7 @@
 			></swiper-list>
 		</view>
 		<view class="u-page">
-			<page-list @getData="getDataApi" @emitData="emitData" ref="pageRef">
+			<page-list @getData="getDataApi" @emitData="emitData" ref="pageRef" :auth="false">
 				<template #data>
 					<view v-for="(item, index) in data" :key="index" class="item mb-30" @click="toDetail(item.id)">
 						<sar-card root-class="u-bg-white">
@@ -93,14 +93,15 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
-import { onLoad, onPullDownRefresh, onPageScroll } from '@dcloudio/uni-app';
+import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { onLoad, onPullDownRefresh, onPageScroll, onShow } from '@dcloudio/uni-app';
 import SwiperList from '@/components/swiper-list/swiper-list.vue';
 import PageList from '@/components/page-list/page-list.vue';
 import { usePageBackTop, toast } from 'sard-uniapp';
 import router from '@/utils/router';
 import {map} from "@/utils/maps";
 import { recordApi } from "@/api/record";
+import emitter from '@/utils/mitt';
 
 const { scrollTop, onClick } = usePageBackTop()
 onPageScroll(() => void 0)
@@ -147,6 +148,22 @@ const imgArr = ref<string[]>([
 	'https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/1.png',
 	'https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/2.png',
 ])
+
+onLoad(() => {
+	
+});
+
+onMounted(async()=>{
+	await nextTick();
+	emitter.on('refreshRecord',async ()=>{
+		pageRef.value.getList(1);
+	});
+	pageRef.value.getList(1);
+})
+
+onUnmounted(()=>{
+	emitter.off('*');
+})
 
 onLoad(()=>{
 	

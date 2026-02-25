@@ -11,6 +11,8 @@
 		<page-list
 			@getData="getDataApi"
 			@emitData="emitData"
+			ref="pageRef"
+			:auth="true"
 		>
 			<template #data>
 				<view v-for="(item,index) in data" :key="index" class="content-box my-10">
@@ -45,7 +47,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref , reactive } from 'vue';
+import { ref , reactive,onMounted, nextTick } from 'vue';
 import { usePageBackTop } from 'sard-uniapp';
 import { onShow, onPullDownRefresh, onPageScroll } from '@dcloudio/uni-app';
 import { payApi } from '@/api/pay';
@@ -80,6 +82,12 @@ const getUserInfo = async ()=>{
 
 onShow(()=>{
 	getUserInfo();
+})
+
+const pageRef = ref(null);
+onMounted(async()=>{
+	await nextTick();
+	pageRef.value.getList(1);
 })
 </script>
 

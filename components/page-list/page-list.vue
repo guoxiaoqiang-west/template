@@ -35,6 +35,7 @@
 import { ref, onMounted, defineEmits, defineProps, computed, defineExpose } from 'vue';
 import { type LoadMoreStatus, toast } from 'sard-uniapp';
 import { onPullDownRefresh, onReachBottom, onPageScroll } from '@dcloudio/uni-app';
+import { userStores } from '@/stores';
 
 const props = defineProps({
 	pageNum:{
@@ -42,6 +43,10 @@ const props = defineProps({
 		default:10
 	},
 	isBottomRefresh:{
+		type:Boolean,
+		default:true
+	},
+	auth:{
 		type:Boolean,
 		default:true
 	}
@@ -90,7 +95,7 @@ const getList = (page:number)=>{
 }
 const onRefresh = () => {
 	refreshing.value = true;
-	getList(1);
+	//getList(1);
 };
 
 // 加载更多
@@ -123,13 +128,17 @@ const onLoadMore = () => {
 
 onMounted(() => {
 	uni.stopPullDownRefresh();
-	getList(1);
 });
 
 // 下拉刷新
 const refreshing = ref(false);
 const pullDownRefresh = ref();
+const stores = userStores();
 onPullDownRefresh(()=>{
+	if(props.auth && !stores.token){
+		return false;
+	}
+	refreshing.value = true;
 	toast.loading('加载中');
 	getList(1);	
 })

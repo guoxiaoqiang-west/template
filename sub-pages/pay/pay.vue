@@ -5,7 +5,7 @@
 			src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/pay-head.png"
 		></image>
 		<view class="u-page">
-			<image class="img-back" src="/static/pay.png" mode=""></image>
+			<image class="img-back" src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/pay-back.jpg" mode=""></image>
 			<view style="width: 90%; margin: 0 auto; position: relative; z-index: 9">
 				<view class="head-box"></view>
 				<view class="pay-box">

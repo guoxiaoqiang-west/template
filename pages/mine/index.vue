@@ -8,15 +8,20 @@
 					<image class="head-box-avatar-box-avatar" :src="userInfo.avatar"></image>
 				</view>
 				<view class="head-box-info">
-					<view class="head-box-info-nickname" @click="dumpUrl('/sub-pages/mine/set')">
-						昵称：{{userInfo.nickname}}
-						<sar-icon family="demo-icons" name="icon_shuxie" color="#515a6e" size="36rpx"></sar-icon>
+					<view v-if="loginToken">
+						<view class="head-box-info-nickname" @click="dumpUrl('/sub-pages/mine/set')">
+							昵称：{{userInfo.nickname}}
+							<sar-icon family="demo-icons" name="icon_shuxie" color="#515a6e" size="36rpx"></sar-icon>
+						</view>
+						<view class="head-box-info-text mt-30 white-space">
+							常驻城市：{{userInfo.province}}{{userInfo.city}}
+						</view>
+						<view class="head-box-info-text">
+							使用期限：{{userInfo.die_time}}
+						</view>
 					</view>
-					<view class="head-box-info-text mt-30 white-space">
-						常驻城市：{{userInfo.province}}{{userInfo.city}}
-					</view>
-					<view class="head-box-info-text">
-						使用期限：{{userInfo.die_time}}
+					<view v-else class="text-md color-main text-font-800 py-30" @click="doLogin">
+						点击登录
 					</view>
 				</view>
 			</view>
@@ -65,7 +70,7 @@
 			</sar-list>
 		</view>
 		<view class="my-30 mx-30">
-			<sar-button :loading="logoutLoading" @click="logout" :background="$color" round>退出登录</sar-button>
+			<sar-button v-if="loginToken" :loading="logoutLoading" @click="logout" :background="$color" round>退出登录</sar-button>
 		</view>
 		<view class="mt-30 text-font-800 text-sm color-info text-center">
 			{{$version}}
@@ -74,10 +79,10 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 import { userStores } from '@/stores';
 import router from '@/utils/router';
-import { onShow } from '@dcloudio/uni-app'
+import { onShow } from '@dcloudio/uni-app';
 
 interface IUser {
 	avatar : string;
@@ -90,10 +95,28 @@ interface IUser {
 	point : number;
 };
 
-const userInfo = ref<IUser>({});
-
+const userInfo = reactive<IUser>({});
+const store = userStores();
+const loginToken = store.token;
 const dumpUrl = (url : string, type ?: any) => {
+	if (!loginToken) {
+		uni.showModal({
+			title: '提示',
+			content: '当前功能需要登录，是否跳转至登录页面？',
+			success: function (res) {
+				if (res.confirm) {
+					doLogin();
+				} else if (res.cancel) {
+	
+				}
+			}
+		});
+		
+		return false;
+	}
+	
 	if (type !== undefined) {
+		store.setAddresstype(type);
 		router.switchTab({
 			url: url
 		})
@@ -104,18 +127,33 @@ const dumpUrl = (url : string, type ?: any) => {
 	}
 }
 
-const store = userStores();
+const doLogin = ()=>{
+	router.reLaunch({
+		url: "/pages/login"
+	})
+}
 
-onShow(async () => {
-	userInfo.value = await store.getUserInfo();
+onShow(() => {
+	if(loginToken){
+		getUserInfo();
+	}else{
+		Object.assign(userInfo, store.userInfo)
+	}
 })
 
+const getUserInfo = async ()=>{
+	const resData = await store.getUserInfo();
+	Object.assign(userInfo, resData)
+}
 const logoutLoading = ref(false);
 //退出登录
 const logout = async() => {
 	try{
 		logoutLoading.value = true;
 		await store.clearUserInfo();
+		router.switchTab({
+			url: "/pages/index/index"
+		});
 	}finally{
 		logoutLoading.value = false;
 	}	

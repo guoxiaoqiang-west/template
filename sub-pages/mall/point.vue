@@ -2,7 +2,7 @@
 	<view class="safe-area-inset-bottom">
 		<view class="border-bottom point-box fixed-t">
 			<view class="point-box-icon flex">
-				<image class="point-box-icon-img" src="../../static/image.png"></image>
+				<image class="point-box-icon-img" src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/point.png"></image>
 			</view>
 			<view class="point-box-text flex">
 				{{userInfo.all_point}}
@@ -16,6 +16,8 @@
 			<page-list
 				@getData="getDataApi"
 				@emitData="emitData"
+				ref="pageRef"
+				:auth="true"
 			>
 				<template #data>
 					<view v-for="(item,index) in data" :key="index" class="content-box">
@@ -63,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref , reactive } from 'vue';
+import { ref , reactive, onMounted, nextTick } from 'vue';
 import { usePageBackTop } from 'sard-uniapp';
 import { onLoad, onPullDownRefresh, onPageScroll, onShow } from '@dcloudio/uni-app';
 import { url } from 'inspector';
@@ -108,6 +110,13 @@ onShow(async()=>{
 const emitData = (res)=>{
 	data.value = [...res];
 }
+
+const pageRef = ref(null);
+onMounted(async()=>{
+	await nextTick();
+	pageRef.value.getList(1);
+})
+
 </script>
 
 <style lang="scss" scoped>

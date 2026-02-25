@@ -50,13 +50,6 @@ onLaunch(async ()=>{
 	}
 	
 	updateApp();
-	
-	//是否登录
-	if(!stores.token){
-		router.reLaunch({
-			url:"/pages/login"
-		})
-	}
 })
 
 </script>

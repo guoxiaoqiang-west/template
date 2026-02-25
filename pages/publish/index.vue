@@ -3,25 +3,14 @@
 		<view class="fixed-b z-9999 u-bg-white">
 			<ren-customer-navigator></ren-customer-navigator>
 			<template>
-				<sar-search
-					placeholder="请输入关键词"
-					:background="$color"
-					input-background="var(--sar-white)"
-					input-color="var(--sar-black)"
-					shape="round"
-					search="搜索"
-					@search="doSearch"
-					@clear="doSearch"
-					v-model="keywords"
-				></sar-search>
+				<sar-search placeholder="请输入关键词" :background="$color" input-background="var(--sar-white)"
+					input-color="var(--sar-black)" shape="round" search="搜索" @search="doSearch" @clear="doSearch"
+					v-model="keywords"></sar-search>
 			</template>
 			<template>
-				<sar-tabs
-					v-model:current="current"
-					style="--sar-tabs-line-bg: transparent"
+				<sar-tabs v-model:current="current" style="--sar-tabs-line-bg: transparent"
 					root-style="backgroud:#FFFFFF;--sar-tabs-line-width: 0rpx;padding-bottom:6rpx;"
-					@change="changeTabs"
-				>
+					@change="changeTabs">
 					<sar-tab name="0">
 						<sar-icon name="demo-icons:xiaoqu" size="48rpx" color="var(--sar-danger)" />
 						<view style="margin-left: 8rpx">小区指引</view>
@@ -37,7 +26,7 @@
 			</template>
 		</view>
 		<view class="u-page p-t">
-			<page-list @getData="getDataApi" @emitData="emitData" ref="pageRef">
+			<page-list @getData="getDataApi" @emitData="emitData" ref="pageRef" :auth="true">
 				<template #data>
 					<view v-for="(item, index) in data" :key="index" class="item mb-30">
 						<sar-card root-class="u-bg-white" @click="toDetail(item.id)">
@@ -47,25 +36,31 @@
 							<template #extra>
 								<view class="flex text-sm color-warning text-font-800 gap-1" v-if="item.status == 1">
 									待认证
-									<sar-icon family="demo-icons" name="renzheng" size="48rpx" color="#ff9900"></sar-icon>
+									<sar-icon family="demo-icons" name="renzheng" size="48rpx"
+										color="#ff9900"></sar-icon>
 								</view>
-								<view class="flex text-sm color-success text-font-800 gap-1" v-else-if="item.status == 3">
+								<view class="flex text-sm color-success text-font-800 gap-1"
+									v-else-if="item.status == 3">
 									已认证
-									<sar-icon family="demo-icons" name="renzheng" size="48rpx" color="#19be6b"></sar-icon>
+									<sar-icon family="demo-icons" name="renzheng" size="48rpx"
+										color="#19be6b"></sar-icon>
 								</view>
 								<view class="flex text-sm color-error text-font-800 gap-1" v-else>
 									认证未通过
-									<sar-icon family="demo-icons" name="renzheng" size="48rpx" color="#ed4014"></sar-icon>
+									<sar-icon family="demo-icons" name="renzheng" size="48rpx"
+										color="#ed4014"></sar-icon>
 								</view>
 							</template>
 							<template #default>
 								<view class="item-box">
 									<image class="item-box-img" :src="item.poster" mode="aspectFill"></image>
 									<view class="item-box-content">
-										<view class="text-sd text-font-800 color-666 mt-20 white-space item-box-content-desc">
+										<view
+											class="text-sd text-font-800 color-666 mt-20 white-space item-box-content-desc">
 											{{item.address}}
 										</view>
-										<view class="text-sd text-font-800 color-666 mt-20 white-space item-box-content-desc">
+										<view
+											class="text-sd text-font-800 color-666 mt-20 white-space item-box-content-desc">
 											{{item.alias}}
 										</view>
 									</view>
@@ -74,16 +69,18 @@
 							<template #footer>
 								<view class="flex flex-end gap-2">
 									<view @click.stop="doNavigation(item)">
-										<sar-button :hover-stop-propagation="true" root-style="padding:8rpx 24rpx;" theme="success" inline size="mini">
+										<sar-button :hover-stop-propagation="true" root-style="padding:8rpx 24rpx;"
+											theme="success" inline size="mini">
 											<template #default>
 												<view class="flex text-sm">
-													<sar-icon root-class="mr-10" family="demo-icons" name="daohang" size="36rpx" color="#FFF"/>
+													<sar-icon root-class="mr-10" family="demo-icons" name="daohang"
+														size="36rpx" color="#FFF" />
 													导航
 												</view>
 											</template>
 										</sar-button>
 									</view>
-									
+
 									<view @click.stop="toDetail(item.id)">
 										<sar-button root-style="padding:8rpx 24rpx;" inline size="mini">详情</sar-button>
 									</view>
@@ -97,30 +94,43 @@
 		<view class="add-btn" @click="doAdd">
 			<sar-icon name="plus-circle-fill" size="96rpx" color="#1cbbb4" />
 		</view>
-		<sar-back-top
-			:scroll-top="scrollTop"
-			@click="onClick"
-			bottom="240rpx"
-			root-style="--sar-back-top-bg:#1cbbb4;"
-		/>
+		<sar-back-top :scroll-top="scrollTop" @click="onClick" bottom="240rpx"
+			root-style="--sar-back-top-bg:#1cbbb4;" />
 	</view>
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick } from 'vue';
 import { usePageBackTop } from 'sard-uniapp';
 import { onLoad, onPullDownRefresh, onPageScroll, onShow } from '@dcloudio/uni-app';
 import router from '@/utils/router';
-import {map} from "@/utils/maps";
+import { map } from "@/utils/maps";
 import emitter from '@/utils/mitt';
-import {locationAuthorize} from '@/utils/authorize';
+import { locationAuthorize } from '@/utils/authorize';
 import { addressApi } from '@/api/address';
+import { userStores } from '@/stores';
 
 const { scrollTop, onClick } = usePageBackTop()
 onPageScroll(() => void 0)
 
+const store = userStores();
 const current = ref('0');
-const changeTabs = (val)=>{
+const pageRef = ref(null);
+const data = ref([]);
+const getDataApi = async (page : number, callback) => {
+	const res = await addressApi.list({
+		form: {
+			page: page,
+			keywords: keywords.value,
+			type: current.value
+		}
+	})
+
+	callback(res);
+}
+
+const changeTabs = (val) => {
+	store.setAddresstype(val);
 	getRefreshList();
 }
 
@@ -129,42 +139,24 @@ const doSearch = () => {
 	getRefreshList();
 };
 
-const getRefreshList = ()=>{
+const getRefreshList = () => {
 	pageRef.value.getList(1);
-}
-
-const pageRef = ref(null);
-const data = ref([]);
-const getDataApi = async (page:number,callback)=>{
-	const res = await addressApi.list({
-		form:{
-			page:page,
-			keywords:keywords.value,
-			type:current.value
-		}
-	})
-
-	callback(res);
 }
 
 const emitData = (res) => {
 	data.value = [...res];
 };
 
-onLoad(() => {
-
-});
-
 const doAdd = async () => {
 	const authRes = await locationAuthorize();
-	if(authRes){
+	if (authRes) {
 		router.navigateTo({
 			url: '/sub-pages/publish/form'
 		});
 	}
 };
 
-const toDetail = (id:number)=>{
+const toDetail = (id : number) => {
 	router.navigateTo({
 		url: `/sub-pages/publish/edit?id=${id}`
 	});
@@ -172,89 +164,118 @@ const toDetail = (id:number)=>{
 
 const doNavigation = (item) => {
 	map({
-		latitude:item.lat,
-		longitude:item.lng,
-		name:item.title,
-		address:item.address
+		latitude: item.lat,
+		longitude: item.lng,
+		name: item.title,
+		address: item.address
 	})
 };
 
-onMounted(()=>{
-	emitter.on('refreshAddress',async ()=>{
+onMounted(async () => {
+	if(!store.token){
+		return false;
+	}
+	await nextTick();
+	emitter.on('refreshAddress', async () => {
 		getRefreshList();
 	})
+	getRefreshList();
 })
 
-onUnmounted(()=>{
+onUnmounted(() => {
 	emitter.off('*');
 })
 
-onShow(()=>{
-	
-})
+onShow(() => {
+	current.value = store.addressType.toString();
+	//判断当前是否登录
+	if (!store.token) {
+		uni.showModal({
+			title: '提示',
+			content: '当前页面需要登录，是否跳转至登录页面？',
+			success: function (res) {
+				if (res.confirm) {
+					router.reLaunch({
+						url: "/pages/login"
+					})
+				} else if (res.cancel) {
 
+				}
+			}
+		});
+	} 
+})
 </script>
 
 <style lang="scss">
-.sar-button {
-	color: #fff !important;
-}
-.p-t {
-	padding-top: 220rpx;
-}
-.add-btn {
-	width: 96rpx;
-	height: 96rpx;
-	position: fixed;
-	right: 48rpx;
-	bottom: 360rpx;
-	background-color: #ffffff;
-	border-radius: 50%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
-.item {
-	width: 100%;
-	height: auto;
-	background: #fff;
-	border: 1px solid #1cbbb4;
-	overflow:hidden;
-	border-radius: 14rpx;
-	&-box{
-		width: 100%;
-		height: 100%;
+	.sar-button {
+		color: #fff !important;
+	}
+
+	.p-t {
+		padding-top: 220rpx;
+	}
+
+	.add-btn {
+		width: 96rpx;
+		height: 96rpx;
+		position: fixed;
+		right: 48rpx;
+		bottom: 360rpx;
+		background-color: #ffffff;
+		border-radius: 50%;
 		display: flex;
+		justify-content: center;
 		align-items: center;
-		justify-content: space-between;
-		&-img{
-			width: 30%;
-			height: 180rpx;
-			border-radius: 14rpx;
-			margin: 5rpx 0;
-		}
-		&-content{
-			width: 70%;
-			height: 180rpx;
-			&-address{
-				width: 100%;
-				height: 60rpx;
-				line-height: 60rpx;
-				text-indent: 16rpx;
-				font-size: 30rpx;
+	}
+
+	.item {
+		width: 100%;
+		height: auto;
+		background: #fff;
+		border: 1px solid #1cbbb4;
+		overflow: hidden;
+		border-radius: 14rpx;
+
+		&-box {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+
+			&-img {
+				width: 30%;
+				height: 180rpx;
+				border-radius: 14rpx;
+				margin: 5rpx 0;
 			}
-			&-desc{
-				width: 100%;
-				height: 30rpx;
-				line-height: 30rpx;
-				text-indent: 16rpx;
-			}
-			&-info{
-				width: 100%;
-				height: 36rpx;
-				margin-top: 54rpx;
+
+			&-content {
+				width: 70%;
+				height: 180rpx;
+
+				&-address {
+					width: 100%;
+					height: 60rpx;
+					line-height: 60rpx;
+					text-indent: 16rpx;
+					font-size: 30rpx;
+				}
+
+				&-desc {
+					width: 100%;
+					height: 30rpx;
+					line-height: 30rpx;
+					text-indent: 16rpx;
+				}
+
+				&-info {
+					width: 100%;
+					height: 36rpx;
+					margin-top: 54rpx;
+				}
 			}
 		}
 	}
-}
 </style>

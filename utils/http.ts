@@ -74,26 +74,55 @@ const httpRequest = <T>(options) => {
 							} else if (res.data?.code === 502) {
 								//登录失效
 								const stores = userStores();
-								stores.clearUserInfo()
+								stores.clearUserInfo();
 								router.navigateTo({ url: '/pages/login' })
 								reject(false)
 							} else {
 								//响应失败
-								uni.showToast({
-									icon: 'error',
-									title: res.data?.msg || '请求错误',
-								})
-				
+								uni.showModal({
+									title: '提示',
+									content: '请求错误，请联系开发人员',
+									confirmText: "再试一次",
+									success: function (res) {
+										if (res.confirm) {
+											uni.showLoading({
+												title: '请求中...'
+											})
+											setTimeout(() => {
+												uni.hideLoading();
+												httpRequest(options);
+											}, 2000);
+										} else if (res.cancel) {
+												
+										}
+									}
+								});
+								
 								console.error(res.data?.msg || '请求错误')
 								reject(false)
 							}
 						} else {
 							// 其他错误 -> 根据后端错误信息轻提示
-							uni.showToast({
-								icon: 'error',
-								title: '网络错误',
-							})
 							console.error((res.data as Data<T>).msg || '请求错误')
+							uni.showModal({
+								title: '提示',
+								content: '请求错误，请联系开发人员',
+								confirmText: "再试一次",
+								success: function (res) {
+									if (res.confirm) {
+										uni.showLoading({
+											title: '请求中...'
+										})
+										setTimeout(() => {
+											uni.hideLoading();
+											httpRequest(options);
+										}, 2000);
+									} else if (res.cancel) {
+											
+									}
+								}
+							});
+							
 							reject(false)
 						}
 					},
@@ -145,21 +174,48 @@ const httpRequest = <T>(options) => {
 							reject(false)
 						} else {
 							//响应失败
-							uni.showToast({
-								icon: 'error',
-								title: res.data?.msg || '请求错误',
-							})
-			
 							console.error(res.data?.msg || '请求错误')
+							uni.showModal({
+								title: '提示',
+								content: '请求错误，请联系开发人员',
+								confirmText: "再试一次",
+								success: function (res) {
+									if (res.confirm) {
+										uni.showLoading({
+											title: '请求中...'
+										})
+										setTimeout(() => {
+											uni.hideLoading();
+											httpRequest(options);
+										}, 2000);
+									} else if (res.cancel) {
+											
+									}
+								}
+							});
 							reject(false)
 						}
 					} else {
 						// 其他错误 -> 根据后端错误信息轻提示
-						uni.showToast({
-							icon: 'error',
-							title: '网络错误',
-						})
 						console.error((res.data as Data<T>).msg || '请求错误')
+						uni.showModal({
+							title: '提示',
+							content: '请求错误，请联系开发人员',
+							confirmText: "再试一次",
+							success: function (res) {
+								if (res.confirm) {
+									uni.showLoading({
+										title: '请求中...'
+									})
+									setTimeout(() => {
+										uni.hideLoading();
+										httpRequest(options);
+									}, 2000);
+								} else if (res.cancel) {
+										
+								}
+							}
+						});
 						reject(false)
 					}
 				},

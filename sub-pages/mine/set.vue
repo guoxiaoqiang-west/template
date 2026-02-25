@@ -48,6 +48,7 @@ interface IForm {
 	avatar: string;
 	create_time: string;
 	province:string;
+	city:string;
 	area:string;
 	die_time:string;
 }
@@ -56,6 +57,7 @@ const form = ref<IForm>({
 	nickname: null,
 	avatar: null,
 	province:null,
+	city:null,
 	area: null,
 	create_time: null,
 	die_time:null
@@ -88,6 +90,7 @@ const submit = async () => {
 		const res = await userApi.setUserInfo({form:form.value});
 		if(res){
 			toast.success('编辑成功');
+			emitter.emit('refreshRecord');
 			router.switchTab({
 				url:"/pages/mine/index"
 			})
@@ -100,7 +103,9 @@ const submit = async () => {
 };
 
 const doCity = (data)=>{
-	form.area = data.province_name + data.city_name;
+	form.value.province = data.province_name;
+	form.value.city = data.city_name;
+	form.value.area = data.province_name + data.city_name;
 }
 
 onMounted(()=>{

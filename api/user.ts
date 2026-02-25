@@ -3,7 +3,7 @@ import { http } from '@/utils/http';
 export const userApi =  {
 	login:(data:any) => {
 		return http({
-			url: 'common/doLoginByCode',
+			url: 'Common/doLoginByCode',
 			data,
 		})
 	},
@@ -16,12 +16,16 @@ export const userApi =  {
 	setUserInfo:(data?:any) => {
 		return http({
 			url: 'System/setUserInfo',
-			data
+			data,
+			showLoading:true,
+			duration:1000
 		})
 	},
 	logout:()=>{
 		return http({
-			url: 'System/logout'
+			url: 'Common/logout',
+			showLoading:true,
+			duration:1500
 		})
 	}
 }
