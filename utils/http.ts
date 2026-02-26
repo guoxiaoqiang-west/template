@@ -75,7 +75,7 @@ const httpRequest = <T>(options) => {
 								//登录失效
 								const stores = userStores();
 								stores.clearUserInfo();
-								router.navigateTo({ url: '/pages/login' })
+								router.reLaunch({ url: '/pages/login' })
 								reject(false)
 							} else {
 								//响应失败
@@ -170,7 +170,7 @@ const httpRequest = <T>(options) => {
 							//登录失效
 							const stores = userStores();
 							stores.clearUserInfo()
-							router.navigateTo({ url: '/pages/login' })
+							router.reLaunch({ url: '/pages/login' })
 							reject(false)
 						} else {
 							//响应失败

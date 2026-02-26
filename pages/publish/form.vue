@@ -1,5 +1,8 @@
 <template>
 	<view class="safe-bottom">
+		<view class="fixed-b z-9999 u-bg-white">
+			<ren-customer-navigator></ren-customer-navigator>
+		</view>
 		<sar-form ref="formRef" :model="form" label-width="140rpx">
 			<sar-form-item label="所在城市">
 				<sar-input inlaid v-model="areaInfo" readonly placeholder="请输入地址名称" />
@@ -13,23 +16,26 @@
 					title="类型选择"
 					placeholder="请选择类型"
 					:columns="typeColumns"
+					:readonly="!isLogin"
 				/>
 			</sar-form-item>
 			<sar-form-item label="名称" required name="title">
-				<sar-input inlaid v-model="form.title" placeholder="请输入地址名称" />
+				<sar-input :readonly="!isLogin" inlaid v-model="form.title" placeholder="请输入地址名称" />
 			</sar-form-item>
 			<sar-form-item label="补充信息">
-				<sar-input inlaid v-model="form.alias" placeholder="请输入楼号、单元号" />
+				<sar-input :readonly="!isLogin" inlaid v-model="form.alias" placeholder="请输入楼号、单元号" />
 			</sar-form-item>
 			<sar-form-item label="图像" required name="media">
 				<upload-page
 					:data="form.media"
 					:multiple="true"
 					@upload="uploadSuccess"
+					:readonly="!isLogin"
 				></upload-page>
 			</sar-form-item>
 			<sar-form-item label="备注">
 				<sar-input
+					:readonly="!isLogin"
 					v-model="form.remark"
 					showCount
 					clearable
@@ -38,7 +44,7 @@
 				/>
 			</sar-form-item>
 		</sar-form>
-		<view class="my-30 mx-30">
+		<view class="my-30 mx-30" v-if="isLogin">
 			<sar-button :loading="submitLoading" @click="submit" :background="$color" round>提交</sar-button>
 		</view>
 		<sar-toast-agent />
@@ -46,15 +52,17 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed, onMounted, nextTick } from 'vue';
 import { toast, type FormExpose, type FieldValidateError } from 'sard-uniapp';
 import UploadPage from '@/components/upload-page/upload-page.vue';
 import router from '@/utils/router';
-import { onLoad } from '@dcloudio/uni-app';
+import { onLoad, onShow } from '@dcloudio/uni-app';
 import { addressApi } from '@/api/address';
 import emitter from '@/utils/mitt';
 import {getLocation} from "@/utils/maps";
 import { requestShow } from '@/utils/utils';
+import { userStores } from '@/stores';
+import auth from '@/utils/auth';
 
 enum EType {
 	'1',
@@ -98,13 +106,28 @@ const typeColumns = [
 	}	
 ];
 
-
+const store = userStores();
 const areaInfo = ref(null);
 const submitLoading = ref(false);
 const formRef = ref<FormExpose>();
 
 const uploadSuccess = (file:string[])=>{
 	form.media = file;
+}
+
+const formInit = async()=>{
+	form.type = null;
+	form.title = null;
+	form.province = '山西省';
+	form.city = null;
+	form.address = null;
+	form.media = [];
+	form.remark = null;
+	form.alias = null;
+	form.lat = null;
+	form.lng = null;
+	
+	formRef.value.reset();
 }
 
 const submit = async () => {
@@ -143,10 +166,22 @@ const getLocations = async ()=>{
 	}
 }
 
-onLoad(async ()=>{ 
-	//获取地理位置信息
-	await getLocations();
+const isLogin = ref(false);
+
+onMounted(async()=>{
+	//判断当前是否登录
+	isLogin.value = auth.getLoginStatus();
+	if(isLogin.value){
+		await nextTick();
+		
+		formInit();
+		getLocations();
+	}
 })
 </script>
 
-<style></style>
+<style>
+.sar-popout{
+	padding-bottom: 180rpx !important;
+}
+</style>

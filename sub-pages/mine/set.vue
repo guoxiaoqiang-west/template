@@ -90,7 +90,7 @@ const submit = async () => {
 		const res = await userApi.setUserInfo({form:form.value});
 		if(res){
 			toast.success('编辑成功');
-			emitter.emit('refreshRecord');
+			emitter.emit('refreshAddress');
 			router.switchTab({
 				url:"/pages/mine/index"
 			})

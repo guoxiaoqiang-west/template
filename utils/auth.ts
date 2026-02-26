@@ -1,3 +1,6 @@
+import { userStores } from "@/stores";
+import router from '@/utils/router';
+
 export default {
 	//获取网络状态
 	getNetWork: (url:any) => {
@@ -22,5 +25,28 @@ export default {
 				}
 			});
 		})
+	},
+	//获取登录状态
+	getLoginStatus:()=>{
+		const stores = userStores();
+		if (!stores.token) {
+			uni.showModal({
+				title: '提示',
+				content: '当前页面需要登录，是否跳转至登录页面？',
+				success: function (res) {
+					if (res.confirm) {
+						router.reLaunch({
+							url: "/pages/login"
+						})
+					} else if (res.cancel) {
+		
+					}
+				}
+			});
+			
+			return false;
+		} 
+		
+		return true;
 	}
 };

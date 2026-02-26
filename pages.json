@@ -1,7 +1,7 @@
 {
 	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
 		{
-			"path": "pages/index/index",
+			"path": "pages/publish/index",
 			"style": {
 				"navigationBarTitleText": "社区",
 				"enablePullDownRefresh": true,
@@ -9,7 +9,7 @@
 			}
 		},	
 		{
-			"path": "pages/publish/index",
+			"path": "pages/publish/form",
 			"style": {
 				"navigationBarTitleText": "发布",
 				"enablePullDownRefresh": true,
@@ -39,7 +39,7 @@
 	],
 	//预加载
 	"preloadRule": {
-		"pages/index/index": {
+		"pages/publish/index": {
 			"network": "all",
 			"packages": []
 		},
@@ -47,7 +47,7 @@
 			"network": "all",
 			"packages": ["sub-pages/mine","sub-pages/system"]
 		},
-		"pages/publish/index": {
+		"pages/publish/form": {
 			"network": "all",
 			"packages": ["sub-pages/publish"]
 		}
@@ -106,15 +106,9 @@
 			"root": "sub-pages/publish",
 			"pages": [
 				{
-					"path": "form",
-					"style": {
-						"navigationBarTitleText": "发布"
-					}
-				},
-				{
 					"path": "edit",
 					"style": {
-						"navigationBarTitleText": "详情",
+						"navigationBarTitleText": "编辑",
 						"enablePullDownRefresh": true
 					}
 				},
@@ -164,9 +158,9 @@
 		"backgroundColor": "#ffffff",
 		"custom":true,
 		"list": [{
-			"pagePath": "pages/index/index"
-		}, {
 			"pagePath": "pages/publish/index"
+		}, {
+			"pagePath": "pages/publish/form"
 		},{
 			"pagePath": "pages/mine/index"
 		}]

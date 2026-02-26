@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, defineProps, defineEmits, nextTick, computed } from 'vue';
+import { ref, defineProps, nextTick, computed } from 'vue';
 import { toast, UploadFileItem, UploadSelectOptions, type UploadFile } from 'sard-uniapp';
 import { systemApi } from '@/api/system';
 import { uploadFile } from '@/utils/upload';

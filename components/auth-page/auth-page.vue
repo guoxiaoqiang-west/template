@@ -59,7 +59,7 @@ const doSubmit = (res)=>{
 												openid:res.openid
 											})
 											router.switchTab({
-												url:"/pages/index/index"
+												url:"/pages/publish/index"
 											})
 										},2000)
 									}else{

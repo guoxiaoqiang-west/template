@@ -32,7 +32,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, defineEmits, defineProps, computed, defineExpose } from 'vue';
+import { ref, onMounted, defineProps, computed } from 'vue';
 import { type LoadMoreStatus, toast } from 'sard-uniapp';
 import { onPullDownRefresh, onReachBottom, onPageScroll } from '@dcloudio/uni-app';
 import { userStores } from '@/stores';

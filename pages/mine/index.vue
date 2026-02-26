@@ -83,6 +83,7 @@ import { ref, reactive } from 'vue';
 import { userStores } from '@/stores';
 import router from '@/utils/router';
 import { onShow } from '@dcloudio/uni-app';
+import auth from '@/utils/auth';
 
 interface IUser {
 	avatar : string;
@@ -99,32 +100,19 @@ const userInfo = reactive<IUser>({});
 const store = userStores();
 const loginToken = store.token;
 const dumpUrl = (url : string, type ?: any) => {
-	if (!loginToken) {
-		uni.showModal({
-			title: '提示',
-			content: '当前功能需要登录，是否跳转至登录页面？',
-			success: function (res) {
-				if (res.confirm) {
-					doLogin();
-				} else if (res.cancel) {
-	
-				}
-			}
-		});
-		
-		return false;
-	}
-	
-	if (type !== undefined) {
-		store.setAddresstype(type);
-		router.switchTab({
-			url: url
-		})
-	} else {
-		router.navigateTo({
-			url: url
-		});
-	}
+	const isLogin = auth.getLoginStatus();
+	if (isLogin) {
+		if (type !== undefined) {
+			store.setAddresstype(type);
+			router.switchTab({
+				url: url
+			})
+		} else {
+			router.navigateTo({
+				url: url
+			});
+		}
+	}	
 }
 
 const doLogin = ()=>{
@@ -151,9 +139,9 @@ const logout = async() => {
 	try{
 		logoutLoading.value = true;
 		await store.clearUserInfo();
-		router.switchTab({
-			url: "/pages/index/index"
-		});
+		router.reLaunch({
+			url: "/pages/login"
+		})
 	}finally{
 		logoutLoading.value = false;
 	}	

@@ -80,7 +80,9 @@
 											</template>
 										</sar-button>
 									</view>
-
+									<view @click.stop="toEdit(item.id)">
+										<sar-button theme="warning" root-style="padding:8rpx 24rpx;" inline size="mini">编辑</sar-button>
+									</view>
 									<view @click.stop="toDetail(item.id)">
 										<sar-button root-style="padding:8rpx 24rpx;" inline size="mini">详情</sar-button>
 									</view>
@@ -90,9 +92,6 @@
 					</view>
 				</template>
 			</page-list>
-		</view>
-		<view class="add-btn" @click="doAdd">
-			<sar-icon name="plus-circle-fill" size="96rpx" color="#1cbbb4" />
 		</view>
 		<sar-back-top :scroll-top="scrollTop" @click="onClick" bottom="240rpx"
 			root-style="--sar-back-top-bg:#1cbbb4;" />
@@ -109,6 +108,7 @@ import emitter from '@/utils/mitt';
 import { locationAuthorize } from '@/utils/authorize';
 import { addressApi } from '@/api/address';
 import { userStores } from '@/stores';
+import auth from '@/utils/auth';
 
 const { scrollTop, onClick } = usePageBackTop()
 onPageScroll(() => void 0)
@@ -140,6 +140,9 @@ const doSearch = () => {
 };
 
 const getRefreshList = () => {
+	if(!store.token){
+		return false;
+	}
 	pageRef.value.getList(1);
 }
 
@@ -156,9 +159,15 @@ const doAdd = async () => {
 	}
 };
 
-const toDetail = (id : number) => {
+const toEdit = (id : number) => {
 	router.navigateTo({
 		url: `/sub-pages/publish/edit?id=${id}`
+	});
+}
+
+const toDetail = (id : number) => {
+	router.navigateTo({
+		url: `/sub-pages/publish/detail?id=${id}`
 	});
 }
 
@@ -189,21 +198,7 @@ onUnmounted(() => {
 onShow(() => {
 	current.value = store.addressType.toString();
 	//判断当前是否登录
-	if (!store.token) {
-		uni.showModal({
-			title: '提示',
-			content: '当前页面需要登录，是否跳转至登录页面？',
-			success: function (res) {
-				if (res.confirm) {
-					router.reLaunch({
-						url: "/pages/login"
-					})
-				} else if (res.cancel) {
-
-				}
-			}
-		});
-	} 
+	auth.getLoginStatus();
 })
 </script>
 

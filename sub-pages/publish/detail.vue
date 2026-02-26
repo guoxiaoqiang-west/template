@@ -28,7 +28,7 @@
 			</view>
 		</view>
 
-		<view class="flex flex-center px-30 my-50 gap-2">
+		<!-- <view class="flex flex-center px-30 my-50 gap-2">
 			<view class="flex feedback-box text-sm color-666" @click="doUse(1)">
 				有帮助
 				<sar-icon family="demo-icons" name="24gf-thumbsUp2" size="36rpx" color="#2d8cf0"></sar-icon>
@@ -48,7 +48,7 @@
 					感谢您的反馈，我们会继续努力！
 				</text>
 			</view>
-		</sar-dialog>
+		</sar-dialog> -->
 	</view>
 </template>
 
@@ -58,7 +58,7 @@ import SwiperList from '@/components/swiper-list/swiper-list.vue';
 import { onLoad, onPullDownRefresh, onPageScroll } from '@dcloudio/uni-app';
 import { usePageBackTop, toast, dialog } from 'sard-uniapp';
 import { map } from '@/utils/maps';
-import { recordApi } from '@/api/record';
+import { addressApi } from '@/api/address';
 
 const { scrollTop, onClick } = usePageBackTop();
 onPageScroll(() => void 0);
@@ -90,7 +90,7 @@ const recordInfo = reactive<IForm>({
 });
 
 const getDetail = async () => {
-	const res = await recordApi.detail(recordInfo.id);
+	const res = await addressApi.detail(recordInfo.id);
 	if (res) {
 		recordInfo.address = res.address;
 		recordInfo.lat = res.lat;

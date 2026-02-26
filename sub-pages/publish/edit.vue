@@ -13,7 +13,6 @@
 					title="类型选择"
 					placeholder="请选择类型"
 					:columns="typeColumns"
-					readonly
 				/>
 			</sar-form-item>
 			<sar-form-item label="名称" required name="title">

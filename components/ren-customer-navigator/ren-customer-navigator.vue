@@ -44,13 +44,13 @@
 				type: Array,
 				default: () => [
 					{
-						"pagePath": "pages/index/index",
+						"pagePath": "pages/publish/index",
 						"unactiveIconPath": "/static/we.png",
 						"iconPath": "/static/wefill.png",
 						"text": "社区"
 					},
 					{
-						"pagePath": "pages/publish/index",
+						"pagePath": "pages/publish/form",
 						"unactiveIconPath": "/static/publish.png",
 						"iconPath": "/static/publishfill.png",
 						"text": "发布"
