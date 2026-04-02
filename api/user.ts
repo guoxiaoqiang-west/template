@@ -17,8 +17,6 @@ export const userApi =  {
 		return http({
 			url: 'System/setUserInfo',
 			data,
-			showLoading:true,
-			duration:1000
 		})
 	},
 	logout:()=>{
