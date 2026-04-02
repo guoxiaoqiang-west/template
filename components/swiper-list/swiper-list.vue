@@ -14,7 +14,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref , computed , defineProps} from 'vue';
+import { ref , computed } from 'vue';
 import SwiperDot from 'sard-uniapp/components/swiper-dot/swiper-dot.vue';
 import { type SwiperDotProps } from 'sard-uniapp';
 

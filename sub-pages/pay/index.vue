@@ -1,42 +1,51 @@
 <template>
 	<view class="u-page">
-		<view class="head-box text-md text-font-800 color-main border-bottom">
-			<text>
-				支出	¥{{payOut}}
-			</text>
-			<!-- <text>
-				收入	¥{{payIn}}
-			</text> -->
-		</view>
-		<page-list
-			@getData="getDataApi"
-			@emitData="emitData"
-			ref="pageRef"
-			:auth="true"
-		>
-			<template #data>
-				<view v-for="(item,index) in data" :key="index" class="content-box my-10">
-					<view class="content-box-icon">
-						<image class="content-box-icon-img" :src="item.pay_icon"></image>
-					</view>
-					<view class="content-box-text border-bottom">
-						<view class="content-box-text-content">
-							<view class="content-box-text-content-text text-sd color-main text-font-800">
-								{{item.goods_name}}
-							</view>
-							<view class="content-box-text-content-date text-sm color-999">
-								{{item.pay_time}}
-							</view>
-						</view>
-						<view class="content-box-text-money mr-30 text-font-800 text-md">
-							<text class="color-success">
-								- ¥{{item.pay_fee}}
-							</text>
-						</view>
-					</view>
+		<next-paging ref="paging"
+			:auto="false"
+			v-model="data" 
+			@query="queryList" 
+			:autoShowBackToTop="false" 
+			:showLoadingMoreWhenReload="true"
+			:usePageScroll="true"
+			:defaultPageSize="10">
+			<!--top插槽-->
+			<template #top>
+				<view class="head-box border-bottom">
+					<text class="head-box-text text-md text-font-800 color-main ">
+						支出	¥{{payOut}}
+					</text>
+					<!-- <text>
+						收入	¥{{payIn}}
+					</text> -->
 				</view>
 			</template>
-		</page-list>
+			<!-- next-paging默认铺满全屏，此时页面所有view都应放在next-paging标签内，否则会被盖住 -->
+			<!-- 需要固定在页面顶部的view请通过slot="top"插入，包括自定义的导航栏 -->
+			<view v-for="(item,index) in data" :key="index" class="content-box my-10">
+				<view class="content-box-icon">
+					<image class="content-box-icon-img" :src="item.pay_icon"></image>
+				</view>
+				<view class="content-box-text border-bottom">
+					<view class="content-box-text-content">
+						<view class="content-box-text-content-text text-sd color-main text-font-800">
+							{{item.goods_name}}
+						</view>
+						<view v-if="item.points > 0" class="content-box-text-content-text text-sm color-999 mt-10">
+							积分抵扣{{item.points}}。
+						</view>
+						<view class="content-box-text-content-date text-sm color-999">
+							{{item.pay_time}}
+						</view>
+					</view>
+					<view class="content-box-text-money mr-30 text-font-800 text-md">
+						<text class="color-success">
+							- ¥{{item.pay_fee}}
+						</text>
+					</view>
+				</view>
+			</view>	
+		</next-paging>
+		
 		<sar-back-top
 			:scroll-top="scrollTop"
 			@click="onClick"
@@ -47,7 +56,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref , reactive,onMounted, nextTick } from 'vue';
+import { ref ,unref, reactive,onMounted, nextTick } from 'vue';
 import { usePageBackTop } from 'sard-uniapp';
 import { onShow, onPullDownRefresh, onPageScroll } from '@dcloudio/uni-app';
 import { payApi } from '@/api/pay';
@@ -57,15 +66,18 @@ const { scrollTop, onClick } = usePageBackTop();
 onPageScroll(() => void 0);
 
 const data = ref([]);
-const getDataApi = async (page:number,callback)=>{
-	const res = await payApi.list({
-		form:{
-			page:page
-		}
-	})
-
-	callback(res);
-}
+const paging = ref<any>(null);
+const queryList = (pageNo: number) => {
+	payApi
+		.list({
+			form: {
+				page: pageNo
+			}
+		})
+		.then((res) => {
+			unref(paging).complete(res.data);
+		});
+};
 
 const emitData = (res)=>{
 	data.value = [...res];
@@ -76,7 +88,7 @@ const store = userStores();
 const getUserInfo = async ()=>{
 	const res = await store.getUserInfo();
 	if(res){
-		payOut.value = res.pay_fee;
+		payOut.value = res?.pay_fee;
 	}
 }
 
@@ -87,27 +99,31 @@ onShow(()=>{
 const pageRef = ref(null);
 onMounted(async()=>{
 	await nextTick();
-	pageRef.value.getList(1);
+	unref(paging).reload();
 })
 </script>
 
 <style lang="scss" scoped>
 .head-box{
 	width: 100%;
-	height: 50rpx;
+	height: 80rpx;
 	display: flex;
 	align-items: center;
 	gap: 36rpx;
+	background: #FFFFFF;
+	&-text{
+		margin-left: 36rpx;
+	}
 }
 .content-box{
 	width: 100%;
-	height: 120rpx;
+	min-height: 120rpx;
 	display: flex;
 	align-items: center;
 	gap: 16rpx;
 	&-icon{
 		width: 20%;
-		height: 120rpx;
+		min-height: 120rpx;
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -120,16 +136,15 @@ onMounted(async()=>{
 	}
 	&-text{
 		width: 80%;
-		height: 120rpx;
+		min-height: 120rpx;
 		display: flex;
 		align-items: center;
 		gap: 16rpx;
 		box-sizing: border-box;
 		justify-content: space-between;
 		&-content-text{
-			height: 70rpx;
-			line-height: 70rpx;
-			font-size: 30rpx;
+			height: 40rpx;
+			line-height: 40rpx;
 		}
 		&-content-date{
 			height: 50rpx;

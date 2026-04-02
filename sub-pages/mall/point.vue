@@ -1,59 +1,63 @@
 <template>
 	<view class="safe-area-inset-bottom">
-		<view class="border-bottom point-box fixed-t">
-			<view class="point-box-icon flex">
-				<image class="point-box-icon-img" src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/point.png"></image>
-			</view>
-			<view class="point-box-text flex">
-				{{userInfo.all_point}}
-			</view>
-			<view class="point-box-footer flex text-sd color-333 text-font-800 gap-1">
-				当前可使用积分
-			</view>
-		</view>
-		
 		<view class="u-page p-box">
-			<page-list
-				@getData="getDataApi"
-				@emitData="emitData"
-				ref="pageRef"
-				:auth="true"
-			>
-				<template #data>
-					<view v-for="(item,index) in data" :key="index" class="content-box">
-						<view class="flex mb-10">
-							<view class="content-box-icon">
-								<image class="content-box-icon-img" :src="doType[item.type]"></image>
-							</view>
-							<view class="content-box-text">
-								<view class="content-box-text-content">
-									<view class="content-box-text-content-text color-main text-font-800 my-10 text-sd">
-										{{item.remark}}
-									</view>
-								</view>
-								<view class="content-box-text-money mr-30 text-font-800 text-md">
-									<text v-if="item.type == 2" class="color-error"> 
-										- {{item.point}}
-									</text>
-									<text v-else class="color-success">
-										+ {{item.point}}
-									</text>
-								</view>
-							</view>
+			<next-paging ref="paging"
+				:auto="false"
+				v-model="data" 
+				@query="queryList" 
+				:autoShowBackToTop="false" 
+				:showLoadingMoreWhenReload="true"
+				:usePageScroll="true"
+				:defaultPageSize="10">
+				<!--top插槽-->
+				<template #top>
+					<view class="border-bottom point-box">
+						<view class="point-box-icon flex">
+							<image class="point-box-icon-img" src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/point.png"></image>
 						</view>
-						<view class="flex flex-between content-box-footer border-bottom text-sm color-999 pb-20 text-font-800">
-							<view class="content-box-footer-text">
-								可用积分：<text class="color-success">
-									{{item.all_point}}
-								</text>
-							</view>
-							<view class="content-box-footer-text">
-								{{item.create_time}}
-							</view>
+						<view class="point-box-text flex">
+							{{userInfo.all_point}}
+						</view>
+						<view class="point-box-footer flex text-sd color-333 text-font-800 gap-1">
+							当前可使用积分
 						</view>
 					</view>
 				</template>
-			</page-list>
+				<!-- next-paging默认铺满全屏，此时页面所有view都应放在next-paging标签内，否则会被盖住 -->
+				<!-- 需要固定在页面顶部的view请通过slot="top"插入，包括自定义的导航栏 -->
+				<view v-for="(item,index) in data" :key="index" class="content-box">
+					<view class="flex mb-10">
+						<view class="content-box-icon">
+							<image class="content-box-icon-img" :src="doType[item.type]"></image>
+						</view>
+						<view class="content-box-text">
+							<view class="content-box-text-content">
+								<view class="content-box-text-content-text color-main text-font-800 my-10 text-sd">
+									{{item.remark}}
+								</view>
+							</view>
+							<view class="content-box-text-money mr-30 text-font-800 text-md">
+								<text v-if="item.type == 2" class="color-error"> 
+									- {{item.point}}
+								</text>
+								<text v-else class="color-success">
+									+ {{item.point}}
+								</text>
+							</view>
+						</view>
+					</view>
+					<view class="flex flex-between content-box-footer border-bottom text-sm color-999 pb-20 text-font-800">
+						<view class="content-box-footer-text">
+							可用积分：<text class="color-success">
+								{{item.all_point}}
+							</text>
+						</view>
+						<view class="content-box-footer-text">
+							{{item.create_time}}
+						</view>
+					</view>
+				</view>	
+			</next-paging>
 		</view>
 		<sar-back-top
 			:scroll-top="scrollTop"
@@ -65,9 +69,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ref , reactive, onMounted, nextTick } from 'vue';
+import { ref ,unref, reactive, onMounted, nextTick } from 'vue';
 import { usePageBackTop } from 'sard-uniapp';
-import { onLoad, onPullDownRefresh, onPageScroll, onShow } from '@dcloudio/uni-app';
+import { onLoad, onShow, onPullDownRefresh, onPageScroll } from '@dcloudio/uni-app';
 import { url } from 'inspector';
 import { pointApi } from '@/api/point';
 import { userStores } from '@/stores';
@@ -91,30 +95,29 @@ const doType = reactive({
 });
 
 const data = ref([]);
-const getDataApi = async (page:number,callback)=>{
-	const res = await pointApi.list({
-		form:{
-			page:page
-		}
-	})
-
-	callback(res);
-}
+const paging = ref<any>(null);
+const queryList = (pageNo: number) => {
+	pointApi
+		.list({
+			form: {
+				page: pageNo
+			}
+		})
+		.then((res) => {
+			unref(paging).complete(res.data);
+		});
+};
 
 onShow(async()=>{
 	const res = await store.getUserInfo();
 	
-	userInfo.all_point = res.all_point;
+	userInfo.all_point = res?.all_point;
 })
 
-const emitData = (res)=>{
-	data.value = [...res];
-}
 
-const pageRef = ref(null);
 onMounted(async()=>{
 	await nextTick();
-	pageRef.value.getList(1);
+	unref(paging).reload();
 })
 
 </script>
@@ -126,6 +129,7 @@ onMounted(async()=>{
 	height: 430rpx;
 	background: linear-gradient(to bottom, #0081FE, #85E1FB);
 	z-index: 999;
+	position: relative;
 	&-icon{
 		width: 100%;
 		height: 370rpx;
@@ -153,9 +157,6 @@ onMounted(async()=>{
 		left: 0;
 		bottom: 20rpx;
 	}
-}
-.p-box{
-	padding-top: 450rpx;
 }
 .content-box{
 	width: 100%;
@@ -195,7 +196,7 @@ onMounted(async()=>{
 		}
 	}
 	&-footer{
-		width: 80%;
+		width: 75%;
 		height: 36rpx;
 		margin-left: 20%;
 		&-text{

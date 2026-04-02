@@ -35,16 +35,17 @@
 			</sar-form-item>
 		</sar-form>
 		<view class="my-30 mx-30">
-			<sar-button :loading="deleteLoading" @click="deleteDo" background="#fa3534" round>删除</sar-button>
+			<sar-button :loading="deleteLoading" @click="getLocations" theme="warning" round>重新获取位置信息</sar-button>
 			<sar-button
 				:loading="submitLoading"
 				@click="submit"
 				:background="$color"
-				root-style="margin-top:20rpx;"
+				root-style="margin:20rpx 0;"
 				round
 			>
 				提交
 			</sar-button>
+			<sar-button :loading="deleteLoading" @click="deleteDo" background="#fa3534" round>删除</sar-button>
 		</view>
 		<sar-toast-agent />
 		<sar-dialog-agent />
@@ -188,7 +189,6 @@ const getLocations = async ()=>{
 onLoad(async (options) => {
 	form.id = options.id ?? 0;
 	await getDetail();
-	await getLocations();	
 });
 </script>
 

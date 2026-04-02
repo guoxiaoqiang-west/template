@@ -15,18 +15,18 @@
 		:over-size="overSize"
 		:after-read="afterRead"
 		@remove="remove"
-		:validate-event="true"
+		:validate-event="false"
 	/>
 	<sar-toast-agent />
 </template>
 
 <script lang="ts" setup>
-import { ref, defineProps, nextTick, computed } from 'vue';
+import { ref, nextTick, computed } from 'vue';
 import { toast, UploadFileItem, UploadSelectOptions, type UploadFile } from 'sard-uniapp';
 import { systemApi } from '@/api/system';
 import { uploadFile } from '@/utils/upload';
 
-const emits = defineEmits(['success', 'remove']);
+const emits = defineEmits(['success', 'remove','before']);
 const props = defineProps({
 	list: {
 		type: Array,
@@ -62,6 +62,7 @@ const fileSize = ref(5 * 1024 * 1024);
 
 //选择前回调
 const beforeChoose = (fileList, next) => {
+	emits('before', true);
 	next(true);
 };
 

@@ -48,7 +48,7 @@ type Data<T> = {
 
 //发起请求
 const httpRequest = <T>(options) => {
-	return new Promise<Data<T>>(async (resolve, reject) => {	
+	return new Promise<Data<T>>(async (resolve, reject) => {
 		if (options.showLoading) {
 			uni.showLoading({
 				title: '正在发起...',

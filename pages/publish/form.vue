@@ -30,6 +30,7 @@
 					:data="form.media"
 					:multiple="true"
 					@upload="uploadSuccess"
+					@before="uploadBefore"
 					:readonly="!isLogin"
 				></upload-page>
 			</sar-form-item>
@@ -56,7 +57,7 @@ import { ref, reactive, computed, onMounted, nextTick } from 'vue';
 import { toast, type FormExpose, type FieldValidateError } from 'sard-uniapp';
 import UploadPage from '@/components/upload-page/upload-page.vue';
 import router from '@/utils/router';
-import { onLoad, onShow } from '@dcloudio/uni-app';
+import { onLoad, onShow, onHide } from '@dcloudio/uni-app';
 import { addressApi } from '@/api/address';
 import emitter from '@/utils/mitt';
 import {getLocation} from "@/utils/maps";
@@ -110,9 +111,15 @@ const store = userStores();
 const areaInfo = ref(null);
 const submitLoading = ref(false);
 const formRef = ref<FormExpose>();
+const isUpload = ref(false);
+
+const uploadBefore = ()=>{
+	isUpload.value = true;
+}
 
 const uploadSuccess = (file:string[])=>{
 	form.media = file;
+	isUpload.value = false;
 }
 
 const formInit = async()=>{
@@ -127,7 +134,8 @@ const formInit = async()=>{
 	form.lat = null;
 	form.lng = null;
 	
-	formRef.value.reset();
+	isUpload.value = false;
+	await formRef.value.clearValidate();
 }
 
 const submit = async () => {
@@ -149,6 +157,7 @@ const submit = async () => {
 
 //获取地理位置信息
 const getLocations = async ()=>{
+	submitLoading.value = true;
 	const localtions = await getLocation();
 	if(localtions){
 		form.lat = localtions.latitude;
@@ -162,18 +171,18 @@ const getLocations = async ()=>{
 			form.city = res.city;
 			form.address = res.address;
 			areaInfo.value = res.province + res.city;
+			submitLoading.value = false;
 		}
 	}
 }
 
 const isLogin = ref(false);
-
-onMounted(async()=>{
+onShow(async ()=>{
 	//判断当前是否登录
 	isLogin.value = auth.getLoginStatus();
-	if(isLogin.value){
+	  
+	if(isLogin.value && !isUpload.value){
 		await nextTick();
-		
 		formInit();
 		getLocations();
 	}

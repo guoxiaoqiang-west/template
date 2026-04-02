@@ -5,7 +5,11 @@
 			src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/pay-head.png"
 		></image>
 		<view class="u-page">
-			<image class="img-back" src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/pay-back.jpg" mode=""></image>
+			<image
+				class="img-back"
+				src="https://fengbirds-1302684084.cos.ap-beijing.myqcloud.com/style/pay-back.jpg"
+				mode=""
+			></image>
 			<view style="width: 90%; margin: 0 auto; position: relative; z-index: 9">
 				<view class="head-box"></view>
 				<view class="pay-box">
@@ -21,6 +25,22 @@
 						<text class="pay-box-item-money">¥{{ item.money }}</text>
 					</view>
 				</view>
+				<view class="flex pt-30 text-sm color-main text-font-1000">
+					当前总积分：
+					<text style="color: #dc6a55">
+						{{ point }}
+					</text>
+				</view>
+				<view class="text-sm flex color-333 text-font-800 pt-30">
+					<sar-checkbox
+						:readonly="point == 0"
+						v-model:checked="jifenChecked"
+						checked-color="var(--sar-red)"
+						type="circle"
+					>
+						优先扣除积分，10积分=1元
+					</sar-checkbox>
+				</view>
 				<view style="margin-top: 120rpx">
 					<sar-button :loading="payLoading" @click="doPay" :background="$color" round>支付</sar-button>
 				</view>
@@ -33,14 +53,24 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { toast ,dialog } from 'sard-uniapp';
+import { toast, dialog } from 'sard-uniapp';
 import { doPayFun } from '@/utils/pay';
 import { payApi } from '@/api/pay';
 import router from '@/utils/router';
 import { userStores } from '@/stores';
+import { onShow } from '@dcloudio/uni-app';
 
 const store = userStores();
 const isLang = ref(store.userInfo.is_lang);
+
+const point = ref(0);
+const jifenChecked = ref(false);
+const getPoint = async()=>{
+	const res = await store.getUserInfo();
+	if(res){
+		point.value = res.all_point;
+	}
+}
 
 const list = [
 	{
@@ -95,7 +125,7 @@ const doPay = async () => {
 			message: '您已是永久使用权限，无需任务支付。',
 			buttonType: 'round'
 		});
-		
+
 		return false;
 	}
 
@@ -103,17 +133,36 @@ const doPay = async () => {
 		payLoading.value = true;
 		toast.loading('支付中');
 		const selectVal = list[checkedKey.value];
-
+		
 		const param = {
 			goods_name: '续费' + selectVal.label + '，支付' + selectVal.money + '元。',
 			amount_fee: selectVal.money,
-			goods_type: selectVal.type
+			goods_type: selectVal.type,
+			is_point:jifenChecked.value
 		};
 
 		const res = await payApi.sendPay({ form: param });
 		if (res) {
-			const payResult = await doPayFun(res);
-			if (payResult) {
+			if(res.is_pay > 0){
+				const payResult = await doPayFun(res);
+				if (payResult) {
+					//支付成功
+					toast.success('支付成功', {
+						duration: 1500
+					});
+					setTimeout(() => {
+						router.navigateTo({
+							url: '/sub-pages/pay/success'
+						});
+					}, 1500);
+				} else {
+					//支付失败
+					payApi.cancelPay(res.pay_record_id);
+					toast.fail('取消支付', {
+						duration: 1500
+					});
+				}
+			}else{
 				//支付成功
 				toast.success('支付成功', {
 					duration: 1500
@@ -123,13 +172,7 @@ const doPay = async () => {
 						url: '/sub-pages/pay/success'
 					});
 				}, 1500);
-			} else {
-				//支付失败
-				payApi.cancelPay(res.pay_record_id);
-				toast.fail('取消支付', {
-					duration: 1500
-				});
-			}
+			}			
 		}
 	} catch (error) {
 	} finally {
@@ -137,6 +180,10 @@ const doPay = async () => {
 		payLoading.value = false;
 	}
 };
+
+onShow(()=>{
+	getPoint();
+})
 </script>
 
 <style scoped lang="scss">

@@ -30,19 +30,22 @@ export default {
 	getLoginStatus:()=>{
 		const stores = userStores();
 		if (!stores.token) {
-			uni.showModal({
-				title: '提示',
-				content: '当前页面需要登录，是否跳转至登录页面？',
-				success: function (res) {
-					if (res.confirm) {
-						router.reLaunch({
-							url: "/pages/login"
-						})
-					} else if (res.cancel) {
+		// 	uni.showModal({
+		// 		title: '提示',
+		// 		content: '当前页面需要登录，是否跳转至登录页面？',
+		// 		showCancel:true,
+		// 		cancelText:'暂不登录',
+		// 		cancelColor:'#1cbbb4',
+		// 		success: function (res) {
+		// 			if (res.confirm) {
+		// 				router.reLaunch({
+		// 					url: "/pages/login"
+		// 				})
+		// 			} else if (res.cancel) {
 		
-					}
-				}
-			});
+		// 			}
+		// 		}
+		// 	});
 			
 			return false;
 		} 

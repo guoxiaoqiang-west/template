@@ -47,13 +47,13 @@
 						"pagePath": "pages/publish/index",
 						"unactiveIconPath": "/static/we.png",
 						"iconPath": "/static/wefill.png",
-						"text": "社区"
+						"text": "首页"
 					},
 					{
 						"pagePath": "pages/publish/form",
 						"unactiveIconPath": "/static/publish.png",
 						"iconPath": "/static/publishfill.png",
-						"text": "发布"
+						"text": "录入"
 					},
 					{
 						"pagePath": "pages/mine/index",

@@ -9,14 +9,15 @@
 		:readonly="props.readonly"
 		@success="uploadSuccess"
 		@remove="uploadRemove"
+		@before="uploadBefore"
 	></uploader>
 </template>
 
 <script lang="ts" setup>
-import { ref , defineProps, computed, defineEmits } from 'vue';
+import { ref , computed } from 'vue';
 import { Uploader } from '@/components/upload-page/uploader.vue'
 	
-const emits = defineEmits(['upload']);
+const emits = defineEmits(['upload','before']);
 const props = defineProps({
 	data:{
 		type: [String,Array],
@@ -82,6 +83,10 @@ const uploadSuccess = (url) => {
 		fileData.value = arr;
 	}
 };
+
+const uploadBefore = ()=>{
+	emits('before');
+}
 
 const uploadRemove = (index: number) => {
 	let arr = fileData.value;

@@ -112,6 +112,23 @@ const dumpUrl = (url : string, type ?: any) => {
 				url: url
 			});
 		}
+	}else{
+		uni.showModal({
+			title: '提示',
+			content: '当前功能需要登录，是否跳转至登录页面？',
+			showCancel:true,
+			cancelText:'暂不登录',
+			cancelColor:'#1cbbb4',
+			success: function (res) {
+				if (res.confirm) {
+					router.reLaunch({
+						url: "/pages/login"
+					})
+				} else if (res.cancel) {
+	
+				}
+			}
+		});
 	}	
 }
 
@@ -179,12 +196,12 @@ const logout = async() => {
 			align-items: center;
 
 			&-avatar {
-				width: 140rpx;
-				height: 140rpx;
+				width: 145rpx;
+				height: 145rpx;
 				border-radius: 50%;
 				position: absolute;
-				right: 28rpx;
-				top: 32rpx;
+				right: 24rpx;
+				top: 30rpx;
 			}
 		}
 

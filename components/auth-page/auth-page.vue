@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { ref, defineExpose } from 'vue';
+import { ref } from 'vue';
 import { userApi } from "@/api/user";
 import router  from "@/utils/router";
 import { userStores } from "@/stores";

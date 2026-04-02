@@ -3,23 +3,23 @@
 		{
 			"path": "pages/publish/index",
 			"style": {
-				"navigationBarTitleText": "社区",
-				"enablePullDownRefresh": true,
+				"navigationBarTitleText": "首页",
+				"enablePullDownRefresh": false,
 				"onReachBottomDistance": 80
 			}
 		},	
 		{
 			"path": "pages/publish/form",
 			"style": {
-				"navigationBarTitleText": "发布",
-				"enablePullDownRefresh": true,
+				"navigationBarTitleText": "录入",
+				"enablePullDownRefresh": false,
 				"onReachBottomDistance": 80
 			}
 		},	
 		{
 			"path": "pages/mine/index",
 			"style": {
-				"navigationBarTitleText": "个人中心"
+				"navigationBarTitleText": "我的"
 			}
 		},
 		{
@@ -127,7 +127,7 @@
 					"path": "point",
 					"style": {
 						"navigationBarTitleText": "积分管理",
-						"enablePullDownRefresh": true,
+						"enablePullDownRefresh": false,
 						"onReachBottomDistance": 80
 					}
 				},

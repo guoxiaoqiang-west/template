@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { onLaunch } from '@dcloudio/uni-app';
-import auth from "@/utils/auth";
+import auth from '@/utils/auth';
 import { userStores } from '@/stores';
 import router from '@/utils/router';
 
@@ -10,13 +10,12 @@ const updateApp = () => {
 
 	updateManager.onCheckForUpdate(function (res) {
 		// 请求完新版本信息的回调
-		
 	});
 
 	updateManager.onUpdateReady(function (res) {
 		uni.showModal({
 			title: '更新提示',
-			content: '新版本已经准备好，是否重启应用？',
+			content: '已经有新版本了哟~，是否重启应用？',
 			success(res) {
 				if (res.confirm) {
 					// 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
@@ -38,30 +37,35 @@ const updateApp = () => {
 };
 
 const stores = userStores();
-onLaunch(async ()=>{
+onLaunch(async () => {
 	const network = await auth.getNetWork('/pages/login');
 
-	if(!network){
+	if (!network) {
 		uni.navigateTo({
-			url:"/pages/network"
-		})
-		
-		return ;
-	}
-	
-	updateApp();
-})
+			url: '/pages/network'
+		});
 
+		return;
+	}
+
+	updateApp();
+
+	//开启分享
+	uni.showShareMenu({
+		menus: ['shareAppMessage','shareTimeline']
+	});
+});
 </script>
 
 <style lang="scss">
-page{
-	background: #FAFAFA
+page {
+	background: #fafafa;
 }
 @import '@/common/common.scss';
 @import '@/common/demo-icons.css';
 
-page,.sar-portal {
-    --sar-primary: #1cbbb4;
+page,
+.sar-portal {
+	--sar-primary: #1cbbb4;
 }
 </style>
