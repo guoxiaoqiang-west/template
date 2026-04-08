@@ -49,11 +49,6 @@ onLaunch(async () => {
 	}
 
 	updateApp();
-
-	//开启分享
-	uni.showShareMenu({
-		menus: ['shareAppMessage','shareTimeline']
-	});
 });
 </script>
 

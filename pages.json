@@ -35,6 +35,13 @@
 				"navigationBarTitleText": "网络错误",
 				"enablePullDownRefresh":false
 			}
+		},
+		{
+			"path": "pages/ws",
+			"style": {
+				"navigationBarTitleText": "websocket",
+				"enablePullDownRefresh":false
+			}
 		}
 	],
 	//预加载
@@ -61,12 +68,6 @@
 					"path": "set",
 					"style": {
 						"navigationBarTitleText": "个人设置"
-					}
-				},
-				{
-					"path": "city",
-					"style": {
-						"navigationBarTitleText": "城市选择"
 					}
 				},
 				{
@@ -102,54 +103,6 @@
 				}
 			]
 		},
-		{
-			"root": "sub-pages/publish",
-			"pages": [
-				{
-					"path": "edit",
-					"style": {
-						"navigationBarTitleText": "编辑",
-						"enablePullDownRefresh": true
-					}
-				},
-				{
-					"path": "detail",
-					"style": {
-						"navigationBarTitleText": "详情"
-					}
-				}
-			]
-		},
-		{
-			"root": "sub-pages/mall",
-			"pages": [
-				{
-					"path": "point",
-					"style": {
-						"navigationBarTitleText": "积分管理",
-						"enablePullDownRefresh": false,
-						"onReachBottomDistance": 80
-					}
-				},
-				{
-					"path": "lottery",
-					"style": {
-						"navigationBarTitleText": "积分商城"
-					}
-				}
-			]
-		},
-		{
-			"root": "sub-pages/system",
-			"pages": [
-				{
-					"path": "about",
-					"style": {
-						"navigationBarTitleText": "关于"
-					}
-				}
-			]
-		}
 	],
 	"tabBar": {
 		"color": "#7A7E83",
